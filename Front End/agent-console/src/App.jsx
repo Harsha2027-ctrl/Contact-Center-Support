@@ -10,7 +10,7 @@ import AgentConsole from './pages/AgentConsole';
 import Admin from './pages/Admin';
 import Analytics from './pages/Analytics';
 import SearchPage from './pages/Search';
-
+import SessionHistory from './pages/SessionHistory';
 function AppRoutes() {
   const { user } = useAuth();
 
@@ -47,6 +47,11 @@ function AppRoutes() {
           <Layout><SearchPage /></Layout>
         </ProtectedRoute>
       } />
+      <Route path="/history" element={
+  <ProtectedRoute>
+    <Layout><SessionHistory /></Layout>
+  </ProtectedRoute>
+} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -1,8 +1,8 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { 
-  LayoutDashboard, Headphones, Settings, BarChart3, 
-  Search, LogOut, Shield 
+import {
+  LayoutDashboard, Headphones, Settings, BarChart3,
+  Search, LogOut, Shield, History
 } from 'lucide-react';
 
 export default function Layout({ children }) {
@@ -12,7 +12,7 @@ export default function Layout({ children }) {
 
   const handleLogout = () => {
     logout();
-    navigate('/');          // Go to public homepage after logout
+    navigate('/');
   };
 
   const isActive = (path) => location.pathname === path;
@@ -64,18 +64,19 @@ export default function Layout({ children }) {
             <>
               {navLink('/dashboard', <LayoutDashboard size={16} />, 'Dashboard')}
               {navLink('/agent', <Headphones size={16} />, 'Agent Console')}
-              {(user.role === 'ADMIN' || user.role === 'SUPERVISOR') && 
+              {navLink('/history', <History size={16} />, 'History')}
+              {(user.role === 'ADMIN' || user.role === 'SUPERVISOR') &&
                 navLink('/admin', <Settings size={16} />, 'Admin')}
-              {(user.role === 'ADMIN' || user.role === 'SUPERVISOR') && 
+              {(user.role === 'ADMIN' || user.role === 'SUPERVISOR') &&
                 navLink('/analytics', <BarChart3 size={16} />, 'Analytics')}
               {navLink('/search', <Search size={16} />, 'AI Search')}
 
-              <button 
-                onClick={handleLogout} 
-                style={{ 
-                  marginLeft: 8, 
-                  display: 'flex', 
-                  alignItems: 'center', 
+              <button
+                onClick={handleLogout}
+                style={{
+                  marginLeft: 8,
+                  display: 'flex',
+                  alignItems: 'center',
                   gap: 6,
                   color: '#64748b'
                 }}

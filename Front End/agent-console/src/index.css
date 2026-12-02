@@ -5,19 +5,25 @@
 }
 
 :root {
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --success: #10b981;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --bg: #f1f5f9;
-  --card: #ffffff;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --radius: 12px;
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --primary: #8b5cf6;
+  --primary-hover: #a78bfa;
+  --primary-solid: #7c3aed;
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --bg: #0c0f1a;
+  --bg-soft: #12162a;
+  --card: #161b2e;
+  --card-hover: #1c2238;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(148, 163, 184, 0.14);
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+html, body, #root {
+  min-height: 100vh;
 }
 
 body {
@@ -25,13 +31,14 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  min-height: 100vh;
+  /* light gradient only — no heavy blur layers */
+  background-image: radial-gradient(ellipse 100% 60% at 50% -30%, rgba(124, 58, 237, 0.22), transparent 55%);
+  background-attachment: scroll;
 }
 
 a {
   color: var(--primary);
   text-decoration: none;
-  transition: color 0.15s;
 }
 
 a:hover {
@@ -48,217 +55,242 @@ button, .btn {
   font-size: 14px;
   font-weight: 500;
   padding: 10px 18px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  transition: all 0.15s ease;
-  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: background 0.15s, border-color 0.15s;
+  background: var(--bg-soft);
   color: var(--text);
-  border-color: var(--border);
 }
 
 button:hover, .btn:hover {
-  background: #f8fafc;
-  transform: translateY(-1px);
+  background: var(--card-hover);
 }
 
 button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
+  background: #7c3aed;
+  color: #fff;
+  border-color: #7c3aed;
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
-  border-color: var(--primary-hover);
-  color: white;
+  background: #6d28d9;
+  color: #fff;
 }
 
 .btn-success {
-  background: var(--success);
-  color: white;
-  border-color: var(--success);
-}
-
-.btn-success:hover {
   background: #059669;
-  color: white;
+  color: #fff;
+  border-color: #059669;
 }
 
 .btn-danger {
-  background: var(--danger);
-  color: white;
-  border-color: var(--danger);
-}
-
-.btn-danger:hover {
   background: #dc2626;
-  color: white;
+  color: #fff;
+  border-color: #dc2626;
 }
 
 .btn-outline {
   background: transparent;
   border-color: var(--border);
+  color: var(--text-muted);
 }
 
-/* Inputs */
+.btn-outline:hover {
+  color: var(--text);
+  border-color: rgba(148, 163, 184, 0.3);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Inputs — always dark */
 input, select, textarea {
   font-size: 14px;
   padding: 10px 14px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   outline: none;
-  background: white;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  background: #0e1322 !important;
+  color: var(--text) !important;
   width: 100%;
 }
 
-input:focus, select:focus, textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
 }
 
-/* Layout */
+input:focus, select:focus, textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+select option {
+  background: #161b2e;
+  color: #f1f5f9;
+}
+
+/* Header */
 .header {
-  background: white;
+  background: rgba(12, 15, 26, 0.92);
   border-bottom: 1px solid var(--border);
   padding: 0 24px;
-  height: 64px;
+  height: 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   position: sticky;
   top: 0;
-  z-index: 50;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.04);
+  z-index: 100;
+  /* no backdrop-filter — major lag source on Safari */
 }
 
 .nav {
   display: flex;
-  gap: 6px;
   align-items: center;
-}
-
-.nav a {
-  color: var(--text-muted);
-  font-weight: 500;
-  font-size: 14px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.15s;
-}
-
-.nav a:hover {
-  background: #f1f5f9;
-  color: var(--primary);
+  gap: 4px;
+  flex-wrap: wrap;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 32px 20px;
+  padding: 24px 20px 48px;
 }
 
+/* Cards — solid dark, not white glass */
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
   border-radius: var(--radius);
-  padding: 24px;
+  padding: 20px;
   box-shadow: var(--shadow);
-  transition: box-shadow 0.2s, transform 0.2s;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-lg);
+  color: var(--text) !important;
 }
 
 .page-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin-bottom: 8px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .page-subtitle {
   color: var(--text-muted);
-  margin-bottom: 28px;
-  font-size: 15px;
+  font-size: 14px;
+  margin-bottom: 20px;
 }
 
-/* Option buttons in Agent Console */
-.option-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  padding: 14px 18px;
-  margin-bottom: 10px;
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  transition: all 0.15s;
-}
-
-.option-btn:hover {
-  background: #eef2ff;
-  border-color: var(--primary);
-  color: var(--primary);
-  transform: translateX(4px);
-}
-
-/* Badge */
 .badge {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
-  font-weight: 600;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 999px;
 }
 
-.badge-blue { background: #e0e7ff; color: #4338ca; }
-.badge-green { background: #d1fae5; color: #065f46; }
-.badge-red { background: #fee2e2; color: #991b1b; }
-.badge-yellow { background: #fef3c7; color: #92400e; }
-
-/* Grid */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
+.badge-blue {
+  background: rgba(99, 102, 241, 0.2);
+  color: #c4b5fd;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .header {
-    padding: 0 12px;
-    height: auto;
-    flex-direction: column;
-    gap: 12px;
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
-  .nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .container {
-    padding: 20px 14px;
-  }
-  .page-title {
-    font-size: 22px;
-  }
+.badge-green {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.badge-yellow {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+}
+
+thead tr,
+th {
+  background: #1a2035 !important;
+  color: var(--text-muted) !important;
+}
+
+td {
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Kill leftover white / light panels from old inline styles */
+[style*="background: white"],
+[style*="background:white"],
+[style*="background: #fff"],
+[style*="background:#fff"],
+[style*="background: #ffffff"],
+[style*="background:#ffffff"],
+[style*="background: #f8fafc"],
+[style*="background:#f8fafc"],
+[style*="background: #f1f5f9"],
+[style*="background:#f1f5f9"],
+[style*="background: #faf5ff"],
+[style*="background:#faf5ff"],
+[style*="background: #f5f3ff"],
+[style*="background:#f5f3ff"],
+[style*="background: #eef2ff"],
+[style*="background:#eef2ff"],
+[style*="background: #fffbeb"],
+[style*="background:#fffbeb"],
+[style*="background: #f0fdfa"],
+[style*="background:#f0fdfa"],
+[style*="background: #ecfdf5"],
+[style*="background:#ecfdf5"],
+[style*="background: #fef3c7"],
+[style*="background:#fef3c7"] {
+  background: var(--card) !important;
+  color: var(--text) !important;
+}
+
+/* Light text that was meant for white cards */
+[style*="color: #0f172a"],
+[style*="color:#0f172a"],
+[style*="color: #1e1b4b"],
+[style*="color:#1e1b4b"],
+[style*="color: #334155"],
+[style*="color:#334155"] {
+  color: var(--text) !important;
+}
+
+[style*="color: #64748b"],
+[style*="color:#64748b"] {
+  color: var(--text-muted) !important;
+}
+
+/* Flowchart canvas can stay slightly elevated but not pure white */
+[style*="background: #f8fafc"] {
+  background: #0e1322 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3348;
+  border-radius: 99px;
 }
