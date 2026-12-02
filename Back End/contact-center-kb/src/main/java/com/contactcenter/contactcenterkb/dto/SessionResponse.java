@@ -17,6 +17,13 @@ public class SessionResponse {
     private Long agentId;
     private String agentName;
     private String ticketRef;
+    private String customerPhone;
+    private String customerAccount;
+    private String channel;
+    private String priority;
+    private String notes;
+    private String escalateReason;
+    private String outcome;
     private LocalDateTime startedAt;
     private LocalDateTime endedAt;
     private Boolean resolved;

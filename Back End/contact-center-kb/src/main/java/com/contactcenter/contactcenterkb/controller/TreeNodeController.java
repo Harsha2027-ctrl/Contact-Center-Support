@@ -34,6 +34,20 @@ public class TreeNodeController {
         return ResponseEntity.ok(treeNodeService.toResponse(node));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("/{id}")
+    public ResponseEntity<TreeNodeResponse> updateNode(
+            @PathVariable Long id,
+            @Valid @RequestBody TreeNodeRequest request) {
+        TreeNode node = treeNodeService.updateNode(
+                id,
+                request.getNodeType(),
+                request.getQuestionText(),
+                request.getResolutionText()
+        );
+        return ResponseEntity.ok(treeNodeService.toResponse(node));
+    }
+
     @GetMapping("/tree/{treeId}")
     public ResponseEntity<List<TreeNodeResponse>> getNodesByTree(@PathVariable Long treeId) {
         List<TreeNodeResponse> nodes = treeNodeService.getNodesByTree(treeId).stream()

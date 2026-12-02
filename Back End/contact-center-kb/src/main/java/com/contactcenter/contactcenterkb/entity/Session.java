@@ -29,6 +29,28 @@ public class Session {
     @Column(name = "ticket_ref")
     private String ticketRef;
 
+    @Column(name = "customer_phone")
+    private String customerPhone;
+
+    @Column(name = "customer_account")
+    private String customerAccount;
+
+    @Column(length = 32)
+    private String channel;
+
+    @Column(length = 32)
+    private String priority;
+
+    @Column(columnDefinition = "TEXT")
+    private String notes;
+
+    @Column(name = "escalate_reason")
+    private String escalateReason;
+
+    /** OPEN, RESOLVED, ESCALATED, TRANSFER, INCOMPLETE */
+    @Column(nullable = false, length = 32)
+    private String outcome = "OPEN";
+
     @Column(name = "started_at", nullable = false)
     private LocalDateTime startedAt = LocalDateTime.now();
 

@@ -9,9 +9,13 @@ public interface SessionRepository extends JpaRepository<Session, Long> {
 
     List<Session> findByAgentId(Long agentId);
 
+    List<Session> findByAgentIdOrderByStartedAtDesc(Long agentId);
+
     List<Session> findByTreeId(Long treeId);
 
     List<Session> findByResolvedTrue();
 
     List<Session> findByEscalatedTrue();
+
+    List<Session> findAllByOrderByStartedAtDesc();
 }

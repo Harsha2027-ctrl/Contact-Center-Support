@@ -19,7 +19,11 @@ public class SearchController {
     private final SearchService searchService;
 
     @GetMapping
-    public ResponseEntity<List<SearchResultResponse>> search(@RequestParam String query) {
-        return ResponseEntity.ok(searchService.search(query));
+    public ResponseEntity<List<SearchResultResponse>> search(
+            @RequestParam String query,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) Boolean publishedOnly,
+            @RequestParam(required = false) Integer limit) {
+        return ResponseEntity.ok(searchService.search(query, type, publishedOnly, limit));
     }
 }

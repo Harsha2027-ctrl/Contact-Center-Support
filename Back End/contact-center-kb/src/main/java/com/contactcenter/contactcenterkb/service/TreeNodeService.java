@@ -5,10 +5,12 @@ import com.contactcenter.contactcenterkb.dto.NodeWithOptionsResponse;
 import com.contactcenter.contactcenterkb.dto.TreeNodeResponse;
 import com.contactcenter.contactcenterkb.entity.Tree;
 import com.contactcenter.contactcenterkb.entity.TreeNode;
+import com.contactcenter.contactcenterkb.repository.NodeOptionRepository;
 import com.contactcenter.contactcenterkb.repository.TreeNodeRepository;
 import com.contactcenter.contactcenterkb.repository.TreeRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -20,6 +22,7 @@ public class TreeNodeService {
     private final TreeNodeRepository treeNodeRepository;
     private final TreeRepository treeRepository;
     private final NodeOptionService nodeOptionService;
+    private final NodeOptionRepository nodeOptionRepository;
 
     public TreeNode createNode(Long treeId, String nodeType, String questionText,
                                String resolutionText, Long parentNodeId) {
@@ -55,9 +58,29 @@ public class TreeNodeService {
                 .orElseThrow(() -> new IllegalArgumentException("No root node found for tree id: " + treeId));
     }
 
-    public void deleteNode(Long id) {
+    @Transactional
+    public TreeNode updateNode(Long id, String nodeType, String questionText, String resolutionText) {
         TreeNode node = getNodeById(id);
-        treeNodeRepository.delete(node);
+        node.setNodeType(TreeNode.NodeType.valueOf(nodeType.toUpperCase()));
+
+        if ("QUESTION".equalsIgnoreCase(nodeType)) {
+            node.setQuestionText(questionText);
+            node.setResolutionText(null);
+        } else {
+            node.setResolutionText(resolutionText);
+            node.setQuestionText(null);
+        }
+
+        return treeNodeRepository.save(node);
+    }
+
+    @Transactional
+    public void deleteNode(Long id) {
+        getNodeById(id);
+        // Remove options that belong to this node or point to this node
+        nodeOptionRepository.deleteByNodeId(id);
+        nodeOptionRepository.deleteByNextNodeId(id);
+        treeNodeRepository.deleteById(id);
     }
 
     public TreeNodeResponse toResponse(TreeNode node) {

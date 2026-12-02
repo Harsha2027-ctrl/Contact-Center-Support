@@ -10,4 +10,8 @@ public class StartSessionRequest {
     private Long treeId;
 
     private String ticketRef;
+    private String customerPhone;
+    private String customerAccount;
+    private String channel;
+    private String priority;
 }
